@@ -1,26 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
+/* =============================================
+   KisanSetu Design System
+   ============================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0a1a0f;
+  --bg-secondary: #0f2218;
+  --bg-card: #132b1a;
+  --bg-card-hover: #1a3823;
+  --border-subtle: rgba(74, 222, 128, 0.12);
+  --border-medium: rgba(74, 222, 128, 0.25);
+  --border-strong: rgba(74, 222, 128, 0.5);
+
+  --green-100: #dcfce7;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-900: #14532d;
+
+  --yellow-300: #fde047;
+  --yellow-400: #facc15;
+  --yellow-500: #eab308;
+
+  --red-400: #f87171;
+  --red-500: #ef4444;
+
+  --amber-400: #fb923c;
+
+  --text-primary: #f0fdf4;
+  --text-secondary: #86efac;
+  --text-muted: #4b7a5c;
+
+  --glow-green: 0 0 30px rgba(74, 222, 128, 0.35);
+  --glow-yellow: 0 0 30px rgba(250, 204, 21, 0.35);
+  --glow-red: 0 0 30px rgba(239, 68, 68, 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100%;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   Background Mesh
+   ============================================= */
+.bg-mesh {
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(250, 204, 21, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(74, 222, 128, 0.03) 0%, transparent 70%),
+    var(--bg-primary);
+}
+
+/* =============================================
+   Card Styles
+   ============================================= */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-green);
+}
+
+.card-glass {
+  background: rgba(19, 43, 26, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+}
+
+/* =============================================
+   Buttons
+   ============================================= */
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+  min-height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(34, 197, 94, 0.5);
+  background: linear-gradient(135deg, var(--green-400), var(--green-500));
+}
+
+.btn-primary:active {
+  transform: translateY(0px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--green-400);
+  border: 2px solid var(--border-medium);
+  border-radius: 16px;
+  padding: 16px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-height: 56px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background: rgba(74, 222, 128, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+  transition: all 0.25s ease;
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  padding: 18px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+}
+
+/* =============================================
+   Mic Button - Pulsing
+   ============================================= */
+.mic-button {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  border: 4px solid var(--green-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: var(--glow-green);
+}
+
+.mic-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 60px rgba(74, 222, 128, 0.6);
+}
+
+.mic-button:active {
+  transform: scale(0.97);
+}
+
+.mic-button.recording {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  border-color: var(--red-400);
+  box-shadow: var(--glow-red);
+}
+
+.mic-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--green-400);
+  animation: micPulse 2s ease-out infinite;
+  opacity: 0;
+}
+
+.mic-pulse-2 {
+  animation-delay: 0.7s;
+}
+
+.mic-pulse-3 {
+  animation-delay: 1.4s;
+}
+
+.mic-button.recording .mic-pulse {
+  border-color: var(--red-400);
+  animation: micPulseRed 1s ease-out infinite;
+}
+
+@keyframes micPulse {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes micPulseRed {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* =============================================
+   Alerts & Banners
+   ============================================= */
+.alert-stop {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(185, 28, 28, 0.1));
+  border: 2px solid rgba(239, 68, 68, 0.5);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.alert-go {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.15), rgba(34, 197, 94, 0.1));
+  border: 2px solid rgba(74, 222, 128, 0.5);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.alert-caution {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.15), rgba(180, 83, 9, 0.1));
+  border: 2px solid rgba(251, 146, 60, 0.5);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+/* =============================================
+   Processing Steps
+   ============================================= */
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  opacity: 0.3;
+}
+
+.step-item.active {
+  opacity: 1;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid var(--border-subtle);
+}
+
+.step-item.done {
+  opacity: 0.7;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.step-item.active .step-dot {
+  background: var(--green-400);
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+  animation: dotPulse 1s ease infinite;
+}
+
+.step-item.done .step-dot {
+  background: var(--green-500);
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.4); }
+}
+
+/* =============================================
+   Shimmer / Skeleton
+   ============================================= */
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-card) 25%, rgba(74, 222, 128, 0.08) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* =============================================
+   Weather Badge
+   ============================================= */
+.weather-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(19, 43, 26, 0.8);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-300);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+
+/* =============================================
+   Source Badge
+   ============================================= */
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--green-400);
+}
+
+/* =============================================
+   Upload Zone
+   ============================================= */
+.upload-zone {
+  border: 2px dashed var(--border-medium);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 160px;
+  text-align: center;
+}
+
+.upload-zone:hover, .upload-zone.dragging {
+  border-color: var(--border-strong);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+/* =============================================
+   Nav
+   ============================================= */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--green-400);
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.nav-link.active {
+  color: var(--green-400);
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid var(--border-subtle);
+}
+
+/* =============================================
+   Scrollbar
+   ============================================= */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 10px; }
+
+/* =============================================
+   Animations
+   ============================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fadeInUp  { animation: fadeInUp  0.5s ease forwards; }
+.animate-fadeIn    { animation: fadeIn    0.4s ease forwards; }
+.animate-slideIn   { animation: slideInLeft 0.4s ease forwards; }
+
+/* =============================================
+   Utility
+   ============================================= */
+.text-gradient {
+  background: linear-gradient(135deg, var(--green-400), var(--yellow-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 20px 0;
+}
+
+/* Mobile First */
+@media (max-width: 640px) {
+  .mic-button { width: 120px; height: 120px; }
+  .btn-primary, .btn-secondary { font-size: 16px; padding: 16px 24px; }
 }
